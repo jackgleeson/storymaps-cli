@@ -120,6 +120,29 @@ describe('validateYaml', () => {
     assert.equal(result.warnings.length, 1);
   });
 
+  test('rejects values of the wrong kind, which stop the story map opening in the browser', () => {
+    const card = 'name: x\nsteps:\n  - A\nslices:\n  - name: MVP\n    stories:\n      A:\n        - name: Card\n';
+    const bad = [
+      [card + '          color: {a: 1}\n', /"color" must be text/],
+      [card + '          color: 5\n', /"color" must be text\. Put it in quotes: "5"/],
+      [card.replace('name: MVP', 'name: 2026'), /slices\[0\]: "name" must be text\. Put it in quotes: "2026"/],
+      ['name: x\nsteps:\n  - A\nslices:\n  - oops\n', /slices\[0\] must be a slice/],
+      ['name: x\nsteps:\n  - A\nlegend:\n  - color: "#fef08a"\n    label: 5\n', /legend\[0\]: "label" must be text/],
+      ['name: x\nsteps:\n  - A\nlegend: oops\n', /"legend" must be a list/],
+      ['name: {a: 1}\nsteps:\n  - A\n', /"name" must be text/],
+    ];
+    for (const [yaml, message] of bad) {
+      const result = check(yaml);
+      assert.equal(result.valid, false, yaml);
+      assert.match(result.errors.join('\n'), message);
+    }
+  });
+
+  test('a typo in a status, colour name or points is not an error', () => {
+    const result = check('name: x\nsteps:\n  - A\nslices:\n  - name: MVP\n    stories:\n      A:\n        - name: Card\n          status: donee\n          color: purplee\n          points: lots\n');
+    assert.equal(result.valid, true);
+  });
+
   test('accepts cards under an unnamed step, as the server does', () => {
     const result = check('name: x\nsteps:\n  - ""\n  - Pay\nslices:\n  - name: MVP\n    stories:\n      "":\n        - name: Card\n');
     assert.deepEqual(result.errors, []);
