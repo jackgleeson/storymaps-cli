@@ -46,7 +46,7 @@ describe('YAML to map JSON', () => {
     assert.equal(json.name, 'Coffee app');
     assert.deepEqual(json.steps.map(s => s.name), ['Browse', 'Pay']);
     assert.deepEqual(json.steps[1], { name: 'Pay', color: '#fecdd3', status: 'done', points: 3 });
-    assert.deepEqual(json.users, [[{ name: 'Customer', color: '#fca5a5' }], []]);
+    assert.deepEqual(json.users, [[{ name: 'Customer' }], []]);
     assert.deepEqual(json.slices[0].stories[0], [{ name: 'List drinks', status: 'in-progress', points: 0, tags: ['menu'] }]);
     assert.equal(json.slices[0].stories[1][0].url, 'https://example.com/pay');
     assert.equal(json.notes, 'Remember the oat milk');
