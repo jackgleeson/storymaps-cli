@@ -434,7 +434,7 @@ Cards support: `name`, `details`, `color`, `status` (done / in-progress / planne
 
 Slices support: `name`, `cards`, `goal` (up to 200 characters), `targetDate` (`YYYY-MM-DD`), and `collapsed` with `closedReason` (complete / closed).
 
-Files written before 1.5.0 used `stories` for `cards` and `body` for `details`. They still read, and are written back with the new names.
+Files written before 1.5.0 used `stories` for `cards` and `body` for `details`. They still read, and are written back with the new names. A self-hosted server needs to be on a release that knows the new names (Storymaps.io 3.75.0 or later); an older one drops the cards of a file written with them.
 
 ## Self-Hosting
 
