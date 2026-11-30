@@ -8,7 +8,7 @@ Story maps are structured data. The CLI lets you export the structure behind the
 # What a story map change looks like in a pull request
  slices:
    - name: MVP
-     stories:
+     cards:
        Checkout:
          - name: Payment form
            status: done
@@ -165,7 +165,7 @@ Mobile Banking
 id: 6u0kmy98
 
 Overall Progress
-  ████████████░░░░░░░░ 37/62 stories (60%)
+  ████████████░░░░░░░░ 37/62 cards (60%)
   58 points total
 
 Slices
@@ -196,7 +196,7 @@ project locked
   Loyalty    bt7k1w9e.yml  ██████░░░░░░░░░░░░░░  4/13 (31%)  locked
   Barista    hx2p6n0d.yml  ░░░░░░░░░░░░░░░░░░░░  0/9  (0%)   own lock
 
-  Total                    ███████░░░░░░░░░░░░░ 16/37 stories (43%)
+  Total                    ███████░░░░░░░░░░░░░ 16/37 cards (43%)
 ```
 
 `locked` is a map locked with the project password, and `own lock` a map with its own password.
@@ -255,7 +255,7 @@ storymaps status other.yml            # progress overview of a specific file
 storymaps status storymaps.io/abc123  # progress overview of a map on the server, no file needed
 ```
 
-Progress overview: slices, status counts, and blocked stories. A link to a map inside a project works too.
+Progress overview: slices, status counts, and blocked cards. A link to a map inside a project works too.
 
 ### `log`
 
@@ -376,7 +376,7 @@ legend:
 
 slices:
   - name: MVP
-    stories:
+    cards:
       Find App:
         - name: App store listing with screenshots
           status: done
@@ -410,7 +410,7 @@ slices:
           url: https://en.wikipedia.org/wiki/Payment_Services_Directive
 
   - name: V1
-    stories:
+    cards:
       Log In:
         - name: Biometric login
           status: done
@@ -430,9 +430,11 @@ slices:
           tags: [ux]
 ```
 
-Cards support: `name`, `body`, `color`, `status` (done / in-progress / planned / blocked), `points`, `tags`, and `url`.
+Cards support: `name`, `details`, `color`, `status` (done / in-progress / planned / blocked), `points`, `tags`, and `url`.
 
-Slices support: `name`, `stories`, `goal` (up to 200 characters), `targetDate` (`YYYY-MM-DD`), and `collapsed` with `closedReason` (complete / closed).
+Slices support: `name`, `cards`, `goal` (up to 200 characters), `targetDate` (`YYYY-MM-DD`), and `collapsed` with `closedReason` (complete / closed).
+
+Files written before 1.5.0 used `stories` for `cards` and `body` for `details`. They still read, and are written back with the new names.
 
 ## Self-Hosting
 

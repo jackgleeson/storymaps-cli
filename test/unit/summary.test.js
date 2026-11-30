@@ -17,14 +17,14 @@ legend:
     label: Tasks
 slices:
   - name: MVP
-    stories:
+    cards:
       Browse:
         - name: List drinks
         - name: Search
       Pay:
         - name: Card payment
   - name: Later
-    stories:
+    cards:
       Pay:
         - name: Gift cards
 notes: Oat milk
@@ -65,7 +65,7 @@ describe('changeSummary', () => {
 
   test('renamed and added slices', () => {
     assert.deepEqual(summary(BASE, edit('name: Later', 'name: Release 2')), ['  ~ slice: Later → Release 2']);
-    const added = edit('notes: Oat milk', '  - name: Release 3\n    stories:\n      Pay:\n        - name: Refunds\nnotes: Oat milk');
+    const added = edit('notes: Oat milk', '  - name: Release 3\n    cards:\n      Pay:\n        - name: Refunds\nnotes: Oat milk');
     assert.deepEqual(summary(BASE, added), ['  + slice: Release 3', '  + Release 3: 1 card']);
   });
 

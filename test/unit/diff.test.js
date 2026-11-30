@@ -20,7 +20,7 @@ const map = (cards) => [
   '  - Browse',
   'slices:',
   '  - name: MVP',
-  '    stories:',
+  '    cards:',
   '      Browse:',
   ...cards.map(name => `        - name: ${name}`),
   '',
